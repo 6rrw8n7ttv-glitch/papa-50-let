@@ -20,9 +20,9 @@
         <div class="cover-inner">
           <p class="cover-kicker">Приглашаю на свой</p>
           <h1 id="cover-title" class="cover-script">Юбилей</h1>
-          <div class="cover-age" aria-label="50 лет">50</div>
+          <div class="cover-age" aria-label="50 лет" data-fill="age">50</div>
           <div class="cover-years"><span></span><i>лет</i><span></span></div>
-          <p class="cover-date">4 января 2027 <b>•</b> 15:00</p>
+          <p class="cover-date"><span data-fill="dateLabel">4 января 2027</span> <b>•</b> <span data-fill="timeLabel">15:00</span></p>
           <a class="open-link" href="#invitation">Открыть <span aria-hidden="true">⌄</span></a>
         </div>
         <a class="scroll-cue" href="#invitation" aria-label="Открыть приглашение"><span></span></a>
@@ -47,8 +47,8 @@
 
           <section class="venue-section section-pad">
             <h2 class="script-heading">Где всё произойдёт</h2>
-            <div class="venue-photo" role="img" aria-label="Фасад музея для друзей в Пушкине">
-              <img src="https://kanoner.com/pics/2014/07/pushkyn-leontevskaja-ulyca-18-dom-kanobyo.jpg" alt="Исторический дом Каноббио на Леонтьевской улице, где находится Музей для друзей" loading="lazy" />
+            <div class="venue-photo" id="venue-photo" role="img" aria-label="Фасад музея для друзей в Пушкине">
+              <img id="venue-image" src="https://kanoner.com/pics/2014/07/pushkyn-leontevskaja-ulyca-18-dom-kanobyo.jpg" alt="Исторический дом Каноббио на Леонтьевской улице, где находится Музей для друзей" loading="lazy" />
               <span class="photo-ring" aria-hidden="true"></span>
             </div>
             <h3 class="venue-name" data-fill="venue">МУЗЕЙ ДЛЯ ДРУЗЕЙ</h3>
@@ -82,6 +82,7 @@
       </section>
     </main>
 
+    <script src="invitation-config.js"></script>
     <script type="module" src="app.js"></script>
   </body>
 </html>

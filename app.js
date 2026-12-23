@@ -2,20 +2,32 @@ import { invitation } from './invitation.js';
 
 document.querySelectorAll('[data-fill]').forEach((node) => {
   const value = invitation[node.dataset.fill];
-  if (value) node.textContent = value;
+  if (value !== undefined && value !== null && value !== '') node.textContent = value;
 });
-document.querySelector('#map-link').href = invitation.mapUrl;
-document.querySelector('#phone-link').href = `tel:${invitation.phoneHref}`;
+const mapLink = document.querySelector('#map-link');
+mapLink.href = invitation.mapUrl;
+mapLink.hidden = !invitation.mapUrl || invitation.mapUrl === '#';
+const phoneLink = document.querySelector('#phone-link');
+phoneLink.href = invitation.phoneHref ? `tel:${invitation.phoneHref}` : '#';
+phoneLink.hidden = !invitation.phone;
+document.querySelector('.cover-age').setAttribute('aria-label', `${invitation.age} лет`);
+const venueImage = document.querySelector('#venue-image');
+if (invitation.venueImageUrl) venueImage.src = invitation.venueImageUrl;
+else document.querySelector('#venue-photo').hidden = true;
 
 const calendar = document.querySelector('#calendar');
 const weekdays = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
-const firstDay = (new Date(2027, 0, 1).getDay() + 6) % 7;
-const daysInMonth = new Date(2027, 1, 0).getDate();
+const eventYear = invitation.eventDate.getUTCFullYear();
+const eventMonth = invitation.eventDate.getUTCMonth();
+const eventDay = invitation.eventDate.getUTCDate();
+const firstDay = (new Date(Date.UTC(eventYear, eventMonth, 1)).getUTCDay() + 6) % 7;
+const daysInMonth = new Date(Date.UTC(eventYear, eventMonth + 1, 0)).getUTCDate();
 const gridCells = Array.from({ length: firstDay }, () => '<span class="calendar-empty"></span>');
 for (let day = 1; day <= daysInMonth; day += 1) {
-  gridCells.push(`<span class="calendar-day${day === 4 ? ' is-highlighted' : ''}"${day === 4 ? ' aria-label="4 января, день юбилея"' : ''}>${day}</span>`);
+  const highlighted = day === eventDay;
+  gridCells.push(`<span class="calendar-day${highlighted ? ' is-highlighted' : ''}"${highlighted ? ` aria-label="${eventDay} ${invitation.monthLabel}, день юбилея"` : ''}>${day}</span>`);
 }
-calendar.innerHTML = `<h2 class="calendar-month">Январь</h2><div class="weekdays">${weekdays.map((day) => `<span>${day}</span>`).join('')}</div><div class="calendar-grid">${gridCells.join('')}</div>`;
+calendar.innerHTML = `<h2 class="calendar-month">${invitation.monthLabel}</h2><div class="weekdays">${weekdays.map((day) => `<span>${day}</span>`).join('')}</div><div class="calendar-grid">${gridCells.join('')}</div>`;
 
 const countdown = document.querySelector('#countdown');
 const units = Object.fromEntries([...countdown.querySelectorAll('[data-unit]')].map((el) => [el.dataset.unit, el]));

@@ -1,0 +1,5 @@
+.env
+.env.*
+!.env.example
+hosting-ready.zip
+dist/
