@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#06152e" />
+    <meta name="description" content="Электронное приглашение на юбилей Алексея — 4 января 2027 года в Пушкине." />
+    <title>Юбилей Алексея · 50 лет</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap&subset=cyrillic" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cosmos" aria-hidden="true"><div class="nebula nebula-one"></div><div class="nebula nebula-two"></div><div class="gold-vein vein-left"></div><div class="gold-vein vein-right"></div><div class="stars" id="stars"></div></div>
+
+    <main>
+      <section class="cover" id="cover" aria-labelledby="cover-title">
+        <div class="cover-inner">
+          <p class="cover-kicker">Приглашаю на свой</p>
+          <h1 id="cover-title" class="cover-script">Юбилей</h1>
+          <div class="cover-age" aria-label="50 лет">50</div>
+          <div class="cover-years"><span></span><i>лет</i><span></span></div>
+          <p class="cover-date">4 января 2027 <b>•</b> 15:00</p>
+          <a class="open-link" href="#invitation">Открыть <span aria-hidden="true">⌄</span></a>
+        </div>
+        <a class="scroll-cue" href="#invitation" aria-label="Открыть приглашение"><span></span></a>
+      </section>
+
+      <section class="paper-wrap" id="invitation" aria-label="Приглашение">
+        <article class="paper">
+          <section class="welcome section-pad">
+            <h2 class="script-heading" data-fill="greeting">Дорогие гости!</h2>
+            <p class="welcome-lead" data-fill="intro">Внимание: объявлен апгрейд.</p>
+            <p class="welcome-copy" data-fill="message">Алексею исполняется 50. Это не кризис — это версия 5.0. Впереди ещё много интересного, поэтому собираем самых близких. Берите с собой хорошее настроение и классные истории.</p>
+            <p class="signoff" data-fill="signoff">С любовью и чувством юмора, Алексей</p>
+          </section>
+
+          <div class="ornament" aria-hidden="true"><span></span><b>А</b><span></span></div>
+
+          <section class="calendar-section section-pad" aria-label="Календарь января 2027">
+            <div class="calendar" id="calendar"></div>
+          </section>
+
+          <div class="ornament" aria-hidden="true"><span></span><b>А</b><span></span></div>
+
+          <section class="venue-section section-pad">
+            <h2 class="script-heading">Где всё произойдёт</h2>
+            <div class="venue-photo" role="img" aria-label="Фасад музея для друзей в Пушкине">
+              <img src="https://kanoner.com/pics/2014/07/pushkyn-leontevskaja-ulyca-18-dom-kanobyo.jpg" alt="Исторический дом Каноббио на Леонтьевской улице, где находится Музей для друзей" loading="lazy" />
+              <span class="photo-ring" aria-hidden="true"></span>
+            </div>
+            <h3 class="venue-name" data-fill="venue">МУЗЕЙ ДЛЯ ДРУЗЕЙ</h3>
+            <p class="venue-address" data-fill="address">г. Пушкин, ул. Леонтьевская, д. 18</p>
+            <a class="map-button" id="map-link" href="#" target="_blank" rel="noreferrer">Смотреть на карте</a>
+          </section>
+
+          <div class="ornament" aria-hidden="true"><span></span><b>А</b><span></span></div>
+
+          <section class="contact-section section-pad">
+            <h2 class="script-heading">Остались вопросы?</h2>
+            <p class="contact-copy" data-fill="contactText">По организационным вопросам можно написать Марии</p>
+            <p class="eyebrow">Телефон</p>
+            <a class="phone" id="phone-link" href="tel:+79217512697" data-fill="phone">+7 921 751 26 97</a>
+          </section>
+
+          <section class="farewell" aria-label="Обратный отсчёт до праздника">
+            <div class="farewell-shade"></div>
+            <div class="farewell-content">
+              <h2 class="script-heading">До скорой встречи!</h2>
+              <p class="countdown-label">До праздника осталось:</p>
+              <div class="countdown" id="countdown" aria-live="off">
+                <div><strong data-unit="days">00</strong><span>дней</span></div>
+                <div><strong data-unit="hours">00</strong><span>часов</span></div>
+                <div><strong data-unit="minutes">00</strong><span>минут</span></div>
+                <div><strong data-unit="seconds">00</strong><span>секунд</span></div>
+              </div>
+            </div>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
