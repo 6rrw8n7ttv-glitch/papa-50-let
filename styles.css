@@ -49,8 +49,8 @@ body {
 .cover-divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,180,92,.8)); }
 .cover-divider span:last-child { transform: scaleX(-1); }
 .cover-divider i { width: 8px; height: 8px; flex: 0 0 8px; background: #e8d08b; transform: rotate(45deg); }
-.cover-script { margin: 0; color: #f7f0e5; font-family: var(--script); font-weight: 400; font-size: clamp(78px, 11.4vw, 174px); line-height: 1.08; text-shadow: 0 2px 34px rgba(214,180,92,.16); }
-.cover-age { position: relative; top: -18px; color: #f8f6ef; font-family: var(--number); font-size: clamp(160px, 14vw, 220px); font-weight: 400; letter-spacing: -.045em; line-height: .82; padding-right: .045em; }
+.cover-script { position: relative; top: 10px; left: 0; margin: 0; color: #e8d08b; font-family: var(--script); font-weight: 400; font-size: clamp(78px, 11.4vw, 174px); line-height: 1.08; text-shadow: 0 2px 34px rgba(214,180,92,.22); }
+.cover-age { position: relative; top: -18px; color: #e8d08b; font-family: var(--number); font-size: clamp(160px, 14vw, 220px); font-weight: 400; letter-spacing: -.045em; line-height: .82; padding-right: .045em; }
 .cover-years { width: min(390px, 58vw); margin-top: 20px; display: flex; align-items: center; gap: 13px; color: #eee0be; }
 .cover-years span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .cover-years span:last-child { transform: scaleX(-1); }
