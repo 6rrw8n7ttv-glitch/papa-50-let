@@ -96,4 +96,7 @@ musicToggle.addEventListener('click', async () => {
 });
 backgroundMusic.addEventListener('play', syncMusicToggle);
 backgroundMusic.addEventListener('pause', syncMusicToggle);
+if (invitation.autoplayMusic) {
+  backgroundMusic.play().catch(syncMusicToggle);
+}
 

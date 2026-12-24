@@ -14,6 +14,7 @@ services:
       PORT: ${APP_PORT:-8080}
       NGINX_ENVSUBST_FILTER: ^PORT$
       INVITATION_CONFIG_JSON: ${INVITATION_CONFIG_JSON:?Set INVITATION_CONFIG_JSON in .env}
+      AUTOPLAY_MUSIC: ${AUTOPLAY_MUSIC:-true}
     ports:
       - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-8080}:${APP_PORT:-8080}"
     healthcheck:
