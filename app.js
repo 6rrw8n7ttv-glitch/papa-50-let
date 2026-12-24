@@ -82,13 +82,19 @@ function syncMusicToggle() {
   musicToggle.setAttribute('aria-pressed', String(playing));
   musicToggle.setAttribute('aria-label', playing ? 'Выключить фоновую музыку' : 'Включить фоновую музыку');
 }
+async function startBackgroundMusic() {
+  try {
+    await backgroundMusic.play();
+    syncMusicToggle();
+    return true;
+  } catch {
+    syncMusicToggle();
+    return false;
+  }
+}
 musicToggle.addEventListener('click', async () => {
   if (backgroundMusic.paused) {
-    try {
-      await backgroundMusic.play();
-    } catch {
-      syncMusicToggle();
-    }
+    await startBackgroundMusic();
   } else {
     backgroundMusic.pause();
   }
@@ -97,6 +103,15 @@ musicToggle.addEventListener('click', async () => {
 backgroundMusic.addEventListener('play', syncMusicToggle);
 backgroundMusic.addEventListener('pause', syncMusicToggle);
 if (invitation.autoplayMusic) {
-  backgroundMusic.play().catch(syncMusicToggle);
+  startBackgroundMusic().then((started) => {
+    if (started) return;
+    const resumeOnFirstGesture = () => {
+      document.removeEventListener('pointerdown', resumeOnFirstGesture, true);
+      document.removeEventListener('keydown', resumeOnFirstGesture, true);
+      if (backgroundMusic.paused) void startBackgroundMusic();
+    };
+    document.addEventListener('pointerdown', resumeOnFirstGesture, { capture: true });
+    document.addEventListener('keydown', resumeOnFirstGesture, { capture: true });
+  });
 }
 
