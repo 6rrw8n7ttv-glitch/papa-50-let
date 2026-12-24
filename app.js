@@ -73,3 +73,27 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.welcome, .calendar-section, .venue-section, .contact-section, .farewell').forEach((section) => revealObserver.observe(section));
 
+const musicToggle = document.querySelector('#music-toggle');
+const backgroundMusic = document.querySelector('#background-music');
+backgroundMusic.volume = 0.42;
+function syncMusicToggle() {
+  const playing = !backgroundMusic.paused;
+  musicToggle.classList.toggle('is-playing', playing);
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.setAttribute('aria-label', playing ? 'Выключить фоновую музыку' : 'Включить фоновую музыку');
+}
+musicToggle.addEventListener('click', async () => {
+  if (backgroundMusic.paused) {
+    try {
+      await backgroundMusic.play();
+    } catch {
+      syncMusicToggle();
+    }
+  } else {
+    backgroundMusic.pause();
+  }
+  syncMusicToggle();
+});
+backgroundMusic.addEventListener('play', syncMusicToggle);
+backgroundMusic.addEventListener('pause', syncMusicToggle);
+
